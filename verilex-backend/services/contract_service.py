@@ -96,7 +96,7 @@ class ContractService:
                 "risk_level": contract_analysis.get("risk_level", "medium"),
                 "suggestions": "\n".join(contract_analysis.get("suggestions", [])),
                 "analysis_result": analysis_state.to_dict(),
-                "metadata": {
+                "extra_metadata": {
                     "analysis_type": "contract",
                     "overall_risk_score": analysis_state.overall_risk_score,
                     "confidence_score": analysis_state.confidence_score,
