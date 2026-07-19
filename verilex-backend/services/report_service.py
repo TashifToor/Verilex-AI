@@ -20,6 +20,57 @@ class ReportService:
         self.report_repo = ReportRepository(session)
         self.user_repo = UserRepository(session)
 
+    async def create_report(
+        self,
+        user_id: str,
+        report_type: str,
+        risk_level: str,
+        overall_risk_score: float,
+        executive_summary: str = None,
+        document_id: str = None,
+        findings: dict = None,
+        recommendations: str = None,
+        confidence_score: float = 0.7,
+        report_data: dict = None,
+    ) -> Report:
+        """
+        Create a report record from a completed analysis (contract, scam,
+        or business verification). This is what makes an analysis show up
+        on the Reports page and count toward plan quota / dashboard stats.
+
+        Args:
+            user_id: User ID
+            report_type: "contract_analysis", "scam_detection", or "business_verification"
+            risk_level: low / medium / high / critical
+            overall_risk_score: 0-100
+            executive_summary: Short human-readable summary
+            document_id: Related document, if any
+            findings: Structured findings dict
+            recommendations: Free-text recommendations
+            confidence_score: 0-1
+            report_data: Full structured result, for later export
+
+        Returns:
+            Created report
+        """
+        from core.constants import ReportStatus
+
+        report = await self.report_repo.create({
+            "user_id": user_id,
+            "document_id": document_id,
+            "report_type": report_type,
+            "status": ReportStatus.COMPLETED.value,
+            "executive_summary": executive_summary,
+            "findings": findings,
+            "recommendations": recommendations,
+            "risk_level": risk_level,
+            "overall_risk_score": overall_risk_score,
+            "confidence_score": confidence_score,
+            "report_data": report_data,
+        })
+        await self.session.commit()
+        return report
+
     async def get_report(self, user_id: str, report_id: str) -> Report:
         """
         Get report by ID.
