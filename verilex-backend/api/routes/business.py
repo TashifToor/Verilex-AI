@@ -67,40 +67,6 @@ async def verify_business(
         )
 
 
-@router.get("/{business_id}", response_model=SuccessResponse)
-async def get_business(
-    business_id: str,
-    session=Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Get business verification result by ID.
-
-    Args:
-        business_id: Business ID
-        session: Database session
-        current_user: Current authenticated user
-
-    Returns:
-        Success response with business details
-    """
-    try:
-        business_service = BusinessService(session)
-        business = await business_service.get_business(str(current_user.id), business_id)
-
-        return SuccessResponse(
-            message="Business retrieved",
-            data=business.to_dict(),
-        )
-
-    except Exception as e:
-        logger.error(f"Get business error: {str(e)}")
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Business not found",
-        )
-
-
 @router.get("", response_model=SuccessResponse[PaginatedResponse])
 async def list_businesses(
     skip: int = 0,
@@ -249,4 +215,36 @@ async def delete_business(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to delete business",
+        )
+@router.get("/{business_id}", response_model=SuccessResponse)
+async def get_business(
+    business_id: str,
+    session=Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """
+    Get business verification result by ID.
+
+    Args:
+        business_id: Business ID
+        session: Database session
+        current_user: Current authenticated user
+
+    Returns:
+        Success response with business details
+    """
+    try:
+        business_service = BusinessService(session)
+        business = await business_service.get_business(str(current_user.id), business_id)
+
+        return SuccessResponse(
+            message="Business retrieved",
+            data=business.to_dict(),
+        )
+
+    except Exception as e:
+        logger.error(f"Get business error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Business not found",
         )
