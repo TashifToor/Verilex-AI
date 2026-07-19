@@ -1,7 +1,7 @@
 """Document database model."""
 
 from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, Text, func
-from sqlalchemy.dialects.postgresql import UUID, JSON
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from datetime import datetime
 import uuid
 
@@ -22,7 +22,7 @@ class Document(Base):
     file_size = Column(Integer, nullable=True)  # in bytes
     document_type = Column(String(100), nullable=True)
     content = Column(Text, nullable=True)  # Extracted text content
-    document_metadata = Column("metadata", JSON)
+    extra_metadata = Column("metadata", JSONB, nullable=True)  # Additional metadata
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
@@ -39,7 +39,7 @@ class Document(Base):
             "file_type": self.file_type,
             "file_size": self.file_size,
             "document_type": self.document_type,
-            "metadata": self.metadata,
+            "metadata": self.extra_metadata,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
