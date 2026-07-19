@@ -77,45 +77,6 @@ async def analyze_contract(
         )
 
 
-@router.get("/{contract_id}", response_model=SuccessResponse[ContractDetailResponse])
-async def get_contract(
-    contract_id: str,
-    session=Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Get contract by ID.
-
-    Args:
-        contract_id: Contract ID
-        session: Database session
-        current_user: Current authenticated user
-
-    Returns:
-        Success response with contract details
-    """
-    try:
-        contract_service = ContractService(session)
-        contract = await contract_service.get_contract(str(current_user.id), contract_id)
-
-        return SuccessResponse(
-            message="Contract retrieved",
-            data=ContractDetailResponse(**contract.to_dict()),
-        )
-
-    except ContractNotFoundException:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Contract not found",
-        )
-    except Exception as e:
-        logger.error(f"Get contract error: {str(e)}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Failed to retrieve contract",
-        )
-
-
 @router.get("", response_model=SuccessResponse[PaginatedResponse])
 async def list_contracts(
     skip: int = 0,
@@ -234,4 +195,41 @@ async def delete_contract(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to delete contract",
+        )
+@router.get("/{contract_id}", response_model=SuccessResponse[ContractDetailResponse])
+async def get_contract(
+    contract_id: str,
+    session=Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """
+    Get contract by ID.
+
+    Args:
+        contract_id: Contract ID
+        session: Database session
+        current_user: Current authenticated user
+
+    Returns:
+        Success response with contract details
+    """
+    try:
+        contract_service = ContractService(session)
+        contract = await contract_service.get_contract(str(current_user.id), contract_id)
+
+        return SuccessResponse(
+            message="Contract retrieved",
+            data=ContractDetailResponse(**contract.to_dict()),
+        )
+
+    except ContractNotFoundException:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Contract not found",
+        )
+    except Exception as e:
+        logger.error(f"Get contract error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to retrieve contract",
         )
