@@ -261,11 +261,11 @@ async def get_document(
     except DocumentNotFoundException:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Document not found",
+            detail="Documents not found",
         )
     except Exception as e:
         logger.error(f"Get document error: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to retrieve document",
-        )
+        ) 
