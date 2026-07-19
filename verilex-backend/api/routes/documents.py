@@ -111,45 +111,6 @@ async def upload_document(
         )
 
 
-@router.get("/{document_id}", response_model=SuccessResponse[DocumentDetailResponse])
-async def get_document(
-    document_id: str,
-    session=Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Get document by ID.
-
-    Args:
-        document_id: Document ID
-        session: Database session
-        current_user: Current authenticated user
-
-    Returns:
-        Success response with document details
-    """
-    try:
-        document_service = DocumentService(session)
-        document = await document_service.get_document(str(current_user.id), document_id)
-
-        return SuccessResponse(
-            message="Document retrieved",
-            data=DocumentDetailResponse(**document.to_dict()),
-        )
-
-    except DocumentNotFoundException:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Document not found",
-        )
-    except Exception as e:
-        logger.error(f"Get document error: {str(e)}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Failed to retrieve document",
-        )
-
-
 @router.get("", response_model=SuccessResponse[PaginatedResponse])
 async def list_documents(
     skip: int = 0,
@@ -270,4 +231,41 @@ async def delete_document(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to delete document",
+        )
+@router.get("/{document_id}", response_model=SuccessResponse[DocumentDetailResponse])
+async def get_document(
+    document_id: str,
+    session=Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """
+    Get document by ID.
+
+    Args:
+        document_id: Document ID
+        session: Database session
+        current_user: Current authenticated user
+
+    Returns:
+        Success response with document details
+    """
+    try:
+        document_service = DocumentService(session)
+        document = await document_service.get_document(str(current_user.id), document_id)
+
+        return SuccessResponse(
+            message="Document retrieved",
+            data=DocumentDetailResponse(**document.to_dict()),
+        )
+
+    except DocumentNotFoundException:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document not found",
+        )
+    except Exception as e:
+        logger.error(f"Get document error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to retrieve document",
         )
