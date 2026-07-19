@@ -8,6 +8,7 @@ from models.business import Business
 from repositories.business_repository import BusinessRepository
 from repositories.user_repository import UserRepository
 from graphs.analysis_graph import AnalysisGraph
+from services.report_service import ReportService
 
 logger = logging.getLogger(__name__)
 
@@ -92,6 +93,23 @@ class BusinessService:
 
             business = await self.business_repo.create(business_data)
             await self.session.commit()
+
+            # Also record this as a Report so it shows up on the Reports
+            # page, counts toward plan quota, and feeds dashboard stats.
+            report_service = ReportService(self.session)
+            await report_service.create_report(
+                user_id=user_id,
+                report_type="business_verification",
+                risk_level=business.risk_level,
+                overall_risk_score=100 - (business.trust_score or 50.0),
+                executive_summary=f"Business verification for {business_name}",
+                findings={
+                    "domain_info": business.domain_info,
+                    "ssl_info": business.ssl_info,
+                },
+                confidence_score=analysis_state.confidence_score or 0.7,
+                report_data={"business_id": str(business.id)},
+            )
 
             logger.info(f"Business verification completed: {business.id}")
 
