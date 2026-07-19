@@ -83,7 +83,7 @@ class BusinessService:
                 "risk_level": "low" if business_verification.get("trust_score", 50) >= 75 else "medium" if business_verification.get("trust_score", 50) >= 50 else "high",
                 "verification_status": business_verification.get("verification_status", "unverified"),
                 "verification_data": analysis_state.to_dict(),
-                "metadata": {
+                "extra_metadata": {
                     "analysis_type": "business_verification",
                     "overall_risk_score": analysis_state.overall_risk_score,
                     "confidence_score": analysis_state.confidence_score,
