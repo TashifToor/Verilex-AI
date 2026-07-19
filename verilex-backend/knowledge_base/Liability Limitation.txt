@@ -1,0 +1,26 @@
+Topic: Limitation of Liability Clauses
+
+A "limitation of liability" clause caps the maximum amount one party has
+to pay the other if something goes wrong under the contract. These are
+standard in most commercial agreements, but the specific terms matter a
+lot.
+
+What to check:
+1. The cap amount — commonly set at total fees paid in the last 12
+   months, or a fixed dollar/rupee amount. A cap that's tiny relative to
+   the contract's value or potential harm effectively removes real
+   consequences for failure.
+2. Carve-outs — liability caps often don't apply to certain things: gross
+   negligence, willful misconduct, confidentiality breaches, or
+   indemnification obligations. Check which exceptions exist — a cap with
+   no carve-outs at all can mean even serious misconduct is barely
+   penalized.
+3. Consequential damages exclusion — many contracts also exclude
+   "indirect" or "consequential" damages (like lost profits), which can
+   matter more than the direct damages themselves in a business context.
+4. Mutuality — is the cap the same for both parties, or does only one
+   side get protected?
+
+A very low liability cap combined with broad indemnification
+obligations going the other way is a classic sign of a one-sided
+contract.

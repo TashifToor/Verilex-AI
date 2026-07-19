@@ -1,0 +1,42 @@
+[Unit]
+Description=VeriLex AI Backend Service
+After=network.target postgresql.service redis.service
+
+[Service]
+Type=notify
+User=verilex
+Group=verilex
+WorkingDirectory=/opt/verilex-backend
+Environment="PATH=/opt/verilex-backend/venv/bin"
+EnvironmentFile=/opt/verilex-backend/.env
+ExecStart=/opt/verilex-backend/venv/bin/python -m uvicorn main:app \
+    --host 0.0.0.0 \
+    --port 8000 \
+    --workers 4 \
+    --loop uvloop \
+    --http httptools
+
+# Restart policy
+Restart=on-failure
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/verilex-backend/logs
+
+# Resource limits
+LimitNOFILE=65535
+LimitNPROC=65535
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=verilex-backend
+
+[Install]
+WantedBy=multi-user.target

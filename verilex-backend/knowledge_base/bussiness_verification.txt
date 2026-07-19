@@ -1,0 +1,29 @@
+Topic: Business Verification Basics
+
+When assessing whether a business is legitimate, several signals can be
+checked:
+
+1. Domain age and registration — how long has the business's website
+   existed? Very new domains for a business claiming to be established
+   are worth extra scrutiny. WHOIS registration records can show
+   registration date and registrar.
+2. SSL certificate — a valid, properly issued SSL certificate is a basic
+   sign of technical legitimacy, though it doesn't confirm business
+   legitimacy on its own.
+3. Business registration — legitimate businesses are usually registered
+   with the relevant government authority (company registrar, tax
+   authority) and can provide a registration number on request.
+4. Consistent online presence — a legitimate business typically has a
+   verifiable presence across multiple channels (website, social media,
+   reviews, business directories) that's consistent over time, not just a
+   single new page.
+5. Contact information — a real physical address and working phone
+   number/email, versus only a contact form or generic free email address
+   (e.g. a "corporate" business using a gmail.com address).
+6. Reviews and reputation — independent reviews (not just testimonials on
+   the business's own site) and how long they've been accumulating.
+
+A trust score for a business is typically a composite of these signals,
+not any single one — a new but legitimate small business might have a
+newer domain, while an old registration alone doesn't guarantee good
+behavior today.

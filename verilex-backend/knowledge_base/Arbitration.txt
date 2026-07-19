@@ -1,0 +1,25 @@
+Topic: Arbitration and Dispute Resolution Clauses
+
+Arbitration clauses require disputes to be resolved by a private
+arbitrator instead of going to court. They are common in commercial
+contracts, employment agreements, and terms of service.
+
+What to check:
+1. Who selects the arbitrator — a neutral process (e.g. a recognized
+   arbitration body appoints or both parties agree) is fairer than one
+   party unilaterally picking the arbitrator.
+2. Who pays — arbitration can be expensive. Clauses that force one party
+   to bear all costs regardless of outcome are a red flag.
+3. Location and governing law — arbitration "venue" (the city/country
+   where it happens) and which jurisdiction's law applies can make a real
+   difference in cost and outcome, especially if it's far from one party.
+4. Class action waivers — some arbitration clauses also waive the right
+   to join a class action lawsuit, which matters most for consumer
+   contracts.
+5. Carve-outs — many contracts still allow either party to go to court
+   for specific things like injunctions or intellectual property
+   disputes, even with an arbitration clause in place.
+
+Arbitration isn't inherently bad — it's often faster and cheaper than
+litigation — but one-sided arbitration terms (only one party can choose
+the arbitrator, only one party bears costs) shift the process unfairly.

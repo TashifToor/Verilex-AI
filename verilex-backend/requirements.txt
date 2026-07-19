@@ -1,0 +1,46 @@
+# TalentIQ — Agentic RAG Pipeline
+
+# Core Web & Auth
+sentence-transformers
+fastapi
+uvicorn[standard]
+python-multipart
+passlib[bcrypt]
+argon2-cffi
+bcrypt
+python-jose[cryptography]
+pydantic[email]
+email-validator
+python-dotenv
+jose
+jwt
+
+# Database
+sqlalchemy
+sqlalchemy-utils
+SQLAlchemy
+psycopg2-binary
+
+# AI & RAG (Optimized for CPU)
+torch>=2.4.0 #--index-url https://download.pytorch.org/whl/cpu
+transformers>=4.44.0
+langgraph
+langchain
+langchain-core
+langchain-community
+langchain-groq
+groq
+pypdf
+pymupdf
+chromadb
+
+# Background Tasks
+celery[redis]==5.3.6
+redis==5.0.1
+
+# Email
+fastapi-mail==1.4.1
+sentry-sdk[fastapi]==2.19.0
+alembic==1.14.0
+posthog==3.7.4
+reportlab==4.2.5

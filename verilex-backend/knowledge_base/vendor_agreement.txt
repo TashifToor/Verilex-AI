@@ -1,0 +1,25 @@
+Topic: Vendor / Service Agreement Basics
+
+Vendor or service agreements govern an ongoing relationship where one
+business provides services to another (e.g. logistics, software,
+consulting). Key areas to review:
+
+1. Service levels — does the agreement define measurable service levels
+   (uptime, delivery time, response time), and what happens if the vendor
+   misses them?
+2. Fee changes — can the vendor raise prices unilaterally, and with how
+   much notice? Contracts that treat "continued use" as automatic
+   acceptance of a price increase give the client little real choice.
+3. Exclusivity — being locked into a single vendor without reciprocal
+   commitments (service guarantees, most-favored pricing) limits
+   flexibility if the relationship goes poorly.
+4. Termination asymmetry — check whether both parties have comparable
+   rights to end the agreement, or if only the vendor can terminate
+   freely while the client is stuck with long notice/cure periods.
+5. Liability and indemnification — see the separate notes on liability
+   caps and indemnification; vendor agreements often try to minimize the
+   vendor's exposure even for their own failures.
+
+A well-balanced vendor agreement protects both sides' ability to exit the
+relationship and holds the vendor accountable for the service they're
+actually delivering.

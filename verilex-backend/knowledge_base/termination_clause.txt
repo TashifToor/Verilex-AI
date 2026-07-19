@@ -1,0 +1,21 @@
+Topic: Termination Clauses
+
+Termination clauses define how and when a contract can end before its
+natural expiration. Look for:
+
+1. Termination for convenience — can either party end the contract
+   without a specific reason? If so, how much notice is required, and is
+   it equal for both sides?
+2. Termination for cause — ending the contract due to the other party's
+   breach usually requires notice of the breach and a "cure period" (time
+   to fix the problem) before termination takes effect. Check how long
+   that cure period is and whether it's reasonable.
+3. Effects of termination — what happens to fees already paid, ongoing
+   obligations (like confidentiality), and any work in progress?
+4. Post-termination obligations — some obligations (confidentiality,
+   non-compete, data return) are meant to survive after the contract
+   ends; check which ones do.
+
+Asymmetric termination rights — where one party can walk away easily but
+the other is locked in — are one of the more common ways contracts favor
+one side.

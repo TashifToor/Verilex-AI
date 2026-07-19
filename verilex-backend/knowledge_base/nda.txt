@@ -1,0 +1,30 @@
+Topic: Non-Disclosure Agreements (NDAs)
+
+A Non-Disclosure Agreement (NDA), also called a confidentiality agreement,
+is a contract in which one or both parties agree to keep certain shared
+information secret. NDAs are commonly used before business discussions,
+partnerships, job interviews, or investor meetings, where one party needs
+to share sensitive information (financials, trade secrets, product plans)
+before a deal is finalized.
+
+There are two common types:
+- Unilateral NDA: only one party discloses confidential information (e.g.
+  an employee signing an NDA before joining a company).
+- Mutual NDA: both parties disclose information to each other (e.g. two
+  companies exploring a partnership).
+
+Key clauses to look for in an NDA:
+1. Definition of "Confidential Information" — should be specific enough
+   to be enforceable, not so broad that it covers everything.
+2. Exclusions — information that is already public, already known, or
+   independently developed should NOT count as confidential.
+3. Term — how long the confidentiality obligation lasts (commonly 1-5
+   years), and whether it survives after the agreement itself ends.
+4. Permitted use — what the receiving party is allowed to do with the
+   information (usually: evaluate a potential deal only).
+5. Return/destruction of materials — what happens to shared documents
+   when the relationship ends.
+
+A red flag in an NDA is a definition of "Confidential Information" so
+broad it could stop the other party from ever working in the industry
+again, or a term with no end date at all.

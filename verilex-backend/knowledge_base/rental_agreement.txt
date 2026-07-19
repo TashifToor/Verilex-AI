@@ -1,0 +1,27 @@
+Topic: Residential Rental Agreement Basics
+
+Rental (lease) agreements govern the relationship between a landlord and
+a tenant. While specific tenant/landlord laws vary by country and region,
+some concepts are broadly relevant:
+
+1. Security deposits — most jurisdictions expect a deposit to be
+   refundable, minus documented damage beyond normal wear and tear. A
+   clause that lets a landlord keep the deposit "at sole discretion" with
+   no standard for damage is unusually landlord-favorable.
+2. Automatic renewal — leases that auto-renew into a new fixed term
+   (rather than converting to month-to-month) can trap a tenant into
+   another full year if they miss a narrow cancellation window.
+3. Maintenance responsibility — landlords are typically responsible for
+   structural repairs and major systems (plumbing, electrical), while
+   tenants handle day-to-day upkeep. A clause making tenants responsible
+   for ALL repairs, including structural ones, shifts unusual risk onto
+   the tenant.
+4. Early termination penalties — some forfeiture of deposit or an early
+   termination fee is common, but losing the entire deposit AND paying
+   several months' rent as a penalty is on the harsher end.
+5. Rent increases — check whether/how much a landlord can raise rent at
+   renewal, and how much notice is required.
+
+Tenants reviewing a lease should compare these terms against what's
+typical in their local market and, where in doubt, check local
+tenant-rights resources or consult a lawyer for anything unusual.

@@ -1,0 +1,30 @@
+Topic: Scam and Phishing Website Red Flags
+
+Common warning signs that a website may be fraudulent or a phishing
+attempt:
+
+1. Lookalike domains — misspelled or altered versions of a known brand's
+   domain (e.g. "paypa1.com" instead of "paypal.com", or adding extra
+   words like "-secure-login" or "-verify-account").
+2. Suspicious top-level domains — scam sites disproportionately use
+   unusual TLDs (.win, .top, .biz, .xyz) combined with urgent-sounding
+   names ("free-prize-claim-now", "quick-cash-loans-24-7").
+3. No or invalid SSL certificate — legitimate businesses handling
+   payments or personal data almost always use HTTPS with a valid
+   certificate; a missing or self-signed certificate is a warning sign
+   (though having HTTPS alone doesn't guarantee legitimacy).
+4. Very new domain registration — domains registered within the last few
+   weeks or months, especially ones mimicking an established brand, are
+   disproportionately associated with scams.
+5. Urgency and pressure tactics — "act now", countdown timers, claims of
+   limited-time prizes, or threats of account suspension are classic
+   social-engineering pressure tactics.
+6. Requests for unusual payment methods — gift cards, wire transfers, or
+   cryptocurrency are common in scams because they're hard to reverse.
+7. Poor grammar/spelling and generic contact info — legitimate
+   businesses usually have consistent branding and real contact details;
+   scam pages are often thrown together quickly.
+
+No single signal proves a site is fraudulent, but multiple red flags
+together (new domain + urgent language + lookalike name + no SSL) are a
+strong signal to avoid engaging or sharing information.

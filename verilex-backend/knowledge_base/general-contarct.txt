@@ -1,0 +1,26 @@
+Topic: General Contract Negotiation Tips
+
+Practical steps when reviewing a contract before signing:
+
+1. Read every clause, not just the pricing/scope sections — the clauses
+   that matter most when something goes wrong (liability, indemnification,
+   termination, dispute resolution) are often near the end and easy to
+   skim past.
+2. Compare notice periods on both sides — if you need 90 days to cancel
+   but the other party can cancel with 7 days' notice, that's an
+   imbalance worth raising.
+3. Ask "what happens if this goes wrong" for each major obligation — who
+   pays, how much, and who decides.
+4. Negotiate caps and carve-outs — liability caps and indemnification
+   scope are almost always negotiable, even in "standard" contracts,
+   especially for anything beyond a small transaction.
+5. Get anything verbal in writing — if a salesperson or counterpart
+   promises something not in the written contract, ask for it to be
+   added; verbal promises are difficult to enforce.
+6. When in doubt, get a professional review — for any contract with
+   meaningful financial or legal exposure, a lawyer's review is usually
+   inexpensive relative to the risk of an unfavorable clause going
+   unnoticed.
+
+None of this replaces legal advice for a specific contract — it's a
+starting checklist for what to look for before you seek that advice.

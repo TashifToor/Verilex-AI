@@ -1,0 +1,31 @@
+Topic: General Overview of Contract Law (Pakistan/South Asia Context)
+
+Pakistan's contract law is primarily based on the Contract Act, 1872 — a
+statute inherited from British colonial-era law and shared in structure
+with Indian contract law. This is general educational background, not
+legal advice for a specific situation.
+
+Core concepts under the Contract Act, 1872:
+1. Valid contract formation requires: an offer, acceptance, lawful
+   consideration (something of value exchanged), the parties' free
+   consent (not obtained by coercion, fraud, or misrepresentation), and a
+   lawful object (the contract can't be for an illegal purpose).
+2. Free consent — a contract can be challenged/voided if consent was
+   obtained through coercion, undue influence, fraud, misrepresentation,
+   or mistake.
+3. Void vs voidable — some contracts are void from the start (e.g.
+   agreements with unlawful objects); others are voidable at the choice
+   of the wronged party (e.g. a contract signed under undue influence).
+4. Breach of contract — the non-breaching party generally has the right
+   to claim damages (compensation for loss) and, in some cases, seek
+   specific performance (a court order requiring the other side to fulfil
+   the contract) through the Specific Relief Act, 1877.
+5. Standard form / unfair contracts — Pakistani courts have, in various
+   cases, scrutinized one-sided or unconscionable terms in standard-form
+   contracts, particularly where there's a significant imbalance of
+   bargaining power.
+
+This is general background only. Actual outcomes depend heavily on the
+specific facts, the exact wording of a contract, and current case law —
+always consult a licensed lawyer for advice on a specific contract or
+dispute.

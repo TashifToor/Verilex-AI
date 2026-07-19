@@ -1,0 +1,25 @@
+Topic: Indemnification Clauses
+
+An indemnification clause is a promise by one party to cover the other
+party's losses, damages, or legal costs arising from specific events
+(e.g. a breach of contract, a third-party lawsuit, property damage, or
+misuse of intellectual property).
+
+Key things to check:
+1. Scope — indemnification should usually be tied to something the
+   indemnifying party did wrong (breach, negligence, misrepresentation),
+   not just "anything that happens."
+2. Mutuality — in a two-way business relationship, indemnification is
+   often mutual (each party indemnifies the other for their own
+   wrongdoing). A one-way indemnification clause, where only one party
+   bears all risk, is a red flag worth negotiating.
+3. Caps — indemnification obligations are sometimes capped at the total
+   contract value, and sometimes carved out from any liability cap
+   entirely (meaning unlimited exposure) — know which applies.
+4. Defense obligations — some clauses also require the indemnifying
+   party to defend the other party in a lawsuit, not just pay damages
+   afterward, which is a bigger commitment.
+
+Indemnification clauses can significantly shift financial risk between
+parties, so they deserve close reading even when the rest of a contract
+looks standard.

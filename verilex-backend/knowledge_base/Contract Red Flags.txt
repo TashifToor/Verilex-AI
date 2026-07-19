@@ -1,0 +1,42 @@
+Topic: Common Contract Red Flags
+
+When reviewing any contract, these clauses are worth extra scrutiny
+because they tend to favor one party unfairly:
+
+1. Automatic renewal with penalty: A contract that renews itself unless
+   you cancel within a narrow window, especially if missing that window
+   locks you in for another full term or increases the price. Look for
+   how much advance notice is required to cancel, and whether the notice
+   period is reasonable (30-60 days is common; anything requiring 90+
+   days notice deserves attention).
+
+2. One-sided indemnification: A clause requiring one party to cover the
+   other party's legal costs/damages even when the other party was at
+   fault or negligent. Indemnification should generally be mutual or at
+   least limited to each party's own wrongdoing.
+
+3. Uncapped or extremely low liability limits: A "limitation of
+   liability" clause caps how much one party has to pay if something goes
+   wrong. A cap that is unreasonably low relative to the contract value
+   (e.g. a $50 cap on a $1,000,000/year service) effectively removes any
+   real consequence for the other party's failures.
+
+4. Unilateral fee changes: Language allowing one party to change pricing
+   at any time with little notice, and treating continued use of the
+   service as "acceptance" of new pricing.
+
+5. One-sided arbitration: Dispute resolution clauses that let only one
+   party choose the arbitrator, or that require the other party to bear
+   all arbitration costs regardless of outcome.
+
+6. Asymmetric termination rights: One party can terminate "for any
+   reason" with no notice, while the other party can only terminate for
+   cause after a long notice and cure period.
+
+7. Exclusivity without reciprocity: Being locked into using only one
+   vendor/provider, without that provider offering anything in return
+   (like guaranteed service levels or pricing).
+
+None of these clauses are automatically illegal — but they shift risk
+heavily toward one side and are worth negotiating or getting professional
+legal review before signing.
