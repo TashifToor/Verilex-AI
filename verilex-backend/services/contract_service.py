@@ -13,6 +13,7 @@ from repositories.document_repository import DocumentRepository
 from repositories.user_repository import UserRepository
 from schemas.contract import ContractAnalysisRequest
 from graphs.analysis_graph import AnalysisGraph
+from services.report_service import ReportService
 
 logger = logging.getLogger(__name__)
 
@@ -105,6 +106,25 @@ class ContractService:
 
             contract = await self.contract_repo.create(contract_data)
             await self.session.commit()
+
+            # Also record this as a Report so it shows up on the Reports
+            # page, counts toward plan quota, and feeds dashboard stats.
+            report_service = ReportService(self.session)
+            await report_service.create_report(
+                user_id=user_id,
+                report_type="contract_analysis",
+                risk_level=contract.risk_level,
+                overall_risk_score=contract.risk_score or 50.0,
+                executive_summary=contract.summary or contract.title,
+                document_id=request.document_id,
+                findings={
+                    "hidden_clauses": contract_analysis.get("hidden_clauses", []),
+                    "missing_clauses": contract_analysis.get("missing_clauses", []),
+                },
+                recommendations=contract.suggestions,
+                confidence_score=analysis_state.confidence_score or 0.7,
+                report_data={"contract_id": str(contract.id)},
+            )
 
             logger.info(f"Contract analysis completed: {contract.id}")
 
