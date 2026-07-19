@@ -54,7 +54,7 @@ class LegalService:
                 "user_id": user_id,
                 "topic": topic,
                 "messages": [],
-                "metadata": {
+                "extra_metadata": {
                     "created_at": datetime.utcnow().isoformat(),
                     "topic": topic,
                 },
