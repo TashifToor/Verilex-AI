@@ -60,7 +60,7 @@ async def analyze_contract(
                 risk_score=contract.risk_score,
                 risk_level=contract.risk_level,
                 suggestions=contract.suggestions.split("\n") if contract.suggestions else [],
-                analysis_time_ms=contract.metadata.get("processing_time_ms", 0) if contract.metadata else 0,
+                analysis_time_ms=contract.extra_metadata.get("processing_time_ms", 0) if contract.extra_metadata else 0,
             ),
         )
 
