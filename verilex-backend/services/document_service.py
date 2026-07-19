@@ -71,7 +71,7 @@ class DocumentService:
                 "file_size": file_size,
                 "document_type": document_type,
                 "content": content,
-                "metadata": {
+                "extra_metadata": {
                     "uploaded_at": None,  # Set by database
                     "file_type": file_type,
                     "document_type": document_type,
@@ -193,7 +193,7 @@ class DocumentService:
             if content is not None:
                 update_data["content"] = content
             if metadata is not None:
-                update_data["metadata"] = metadata
+                update_data["extra_metadata"] = metadata
 
             updated_document = await self.document_repo.update(document_id, update_data)
             await self.session.commit()
