@@ -1,7 +1,7 @@
 """Chat database model."""
 
-from sqlalchemy import Column, String, DateTime, ForeignKey, Text,JSON
-from sqlalchemy.dialects.postgresql import UUID, JSON
+from sqlalchemy import Column, String, DateTime, ForeignKey, Text
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from datetime import datetime
 import uuid
 
@@ -21,8 +21,8 @@ class Chat(Base):
     message_type = Column(String(50), default=ChatMessageType.USER.value, nullable=False)
     user_message = Column(Text, nullable=False)
     assistant_response = Column(Text, nullable=True)
-    context = Column(JSON, nullable=True)  # Context for the conversation
-    document_metadata = Column("metadata", JSON)
+    context = Column(JSONB, nullable=True)  # Context for the conversation
+    extra_metadata = Column("metadata", JSONB, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)
 
     def __repr__(self) -> str:
@@ -39,6 +39,6 @@ class Chat(Base):
             "user_message": self.user_message,
             "assistant_response": self.assistant_response,
             "context": self.context,
-            "metadata": self.metadata,
+            "metadata": self.extra_metadata,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
