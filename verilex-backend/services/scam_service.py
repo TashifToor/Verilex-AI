@@ -92,7 +92,7 @@ class ScamDetectionService:
                 "confidence_score": analysis_state.confidence_score,
                 "priority": analysis_state.priority,
                 "report_data": analysis_state.to_dict(),
-                "metadata": {
+                "extra_metadata": {
                     "analysis_type": "scam_detection",
                     "processing_time_ms": analysis_state.get_processing_time_ms(),
                 },
