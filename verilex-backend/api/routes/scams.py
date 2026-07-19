@@ -50,7 +50,7 @@ async def detect_scam(
                 "suspicious_urls": findings.get("suspicious_urls", []),
                 "language_patterns": findings.get("language_patterns", []),
                 "recommendations": report.recommendations,
-                "analysis_time_ms": report.metadata.get("processing_time_ms", 0) if report.metadata else 0,
+                "analysis_time_ms": report.extra_metadata.get("processing_time_ms", 0) if report.extra_metadata else 0,
             },
         )
 
