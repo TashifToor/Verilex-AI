@@ -92,40 +92,6 @@ async def add_message(
         )
 
 
-@router.get("/{chat_id}", response_model=SuccessResponse)
-async def get_chat_session(
-    chat_id: str,
-    session=Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Get chat session by ID.
-
-    Args:
-        chat_id: Chat ID
-        session: Database session
-        current_user: Current authenticated user
-
-    Returns:
-        Success response with chat details
-    """
-    try:
-        legal_service = LegalService(session)
-        chat = await legal_service.get_chat_session(str(current_user.id), chat_id)
-
-        return SuccessResponse(
-            message="Chat session retrieved",
-            data=chat.to_dict(),
-        )
-
-    except Exception as e:
-        logger.error(f"Get chat session error: {str(e)}")
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Chat session not found",
-        )
-
-
 @router.get("", response_model=SuccessResponse[PaginatedResponse])
 async def list_chat_sessions(
     skip: int = 0,
@@ -275,4 +241,36 @@ async def delete_chat_session(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to delete chat session",
+        )
+@router.get("/{chat_id}", response_model=SuccessResponse)
+async def get_chat_session(
+    chat_id: str,
+    session=Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """
+    Get chat session by ID.
+
+    Args:
+        chat_id: Chat ID
+        session: Database session
+        current_user: Current authenticated user
+
+    Returns:
+        Success response with chat details
+    """
+    try:
+        legal_service = LegalService(session)
+        chat = await legal_service.get_chat_session(str(current_user.id), chat_id)
+
+        return SuccessResponse(
+            message="Chat session retrieved",
+            data=chat.to_dict(),
+        )
+
+    except Exception as e:
+        logger.error(f"Get chat session error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Chat session not found",
         )
