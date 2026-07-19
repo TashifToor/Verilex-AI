@@ -13,40 +13,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/reports", tags=["reports"])
 
 
-@router.get("/{report_id}", response_model=SuccessResponse)
-async def get_report(
-    report_id: str,
-    session=Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Get report by ID.
-
-    Args:
-        report_id: Report ID
-        session: Database session
-        current_user: Current authenticated user
-
-    Returns:
-        Success response with report details
-    """
-    try:
-        report_service = ReportService(session)
-        report = await report_service.get_report(str(current_user.id), report_id)
-
-        return SuccessResponse(
-            message="Report retrieved",
-            data=report.to_dict(),
-        )
-
-    except Exception as e:
-        logger.error(f"Get report error: {str(e)}")
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Report not found",
-        )
-
-
 @router.get("", response_model=SuccessResponse[PaginatedResponse])
 async def list_reports(
     report_type: str = None,
@@ -241,4 +207,36 @@ async def delete_report(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to delete report",
+        )
+@router.get("/{report_id}", response_model=SuccessResponse)
+async def get_report(
+    report_id: str,
+    session=Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """
+    Get report by ID.
+
+    Args:
+        report_id: Report ID
+        session: Database session
+        current_user: Current authenticated user
+
+    Returns:
+        Success response with report details
+    """
+    try:
+        report_service = ReportService(session)
+        report = await report_service.get_report(str(current_user.id), report_id)
+
+        return SuccessResponse(
+            message="Report retrieved",
+            data=report.to_dict(),
+        )
+
+    except Exception as e:
+        logger.error(f"Get report error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Report not found",
         )
