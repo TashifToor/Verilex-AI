@@ -1,7 +1,7 @@
 """Report database model."""
 
 from sqlalchemy import Column, String, Float, DateTime, ForeignKey, Text
-from sqlalchemy.dialects.postgresql import UUID, JSON
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from datetime import datetime
 import uuid
 
@@ -20,15 +20,15 @@ class Report(Base):
     report_type = Column(String(100), nullable=True)  # contract, scam, business, document, etc.
     status = Column(String(50), default=ReportStatus.PENDING.value, nullable=False)
     executive_summary = Column(Text, nullable=True)
-    findings = Column(JSON, nullable=True)
-    evidence = Column(JSON, nullable=True)
+    findings = Column(JSONB, nullable=True)
+    evidence = Column(JSONB, nullable=True)
     recommendations = Column(Text, nullable=True)
     risk_level = Column(String(50), default=RiskLevel.MEDIUM.value, nullable=False)
     overall_risk_score = Column(Float, default=50.0, nullable=False)
     confidence_score = Column(Float, default=0.7, nullable=False)
     priority = Column(String(50), nullable=True)  # low, medium, high, critical
-    report_data = Column(JSON, nullable=True)  # Full structured report
-    document_metadata = Column("metadata", JSON) 
+    report_data = Column(JSONB, nullable=True)  # Full structured report
+    extra_metadata = Column("metadata", JSONB, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
@@ -52,7 +52,7 @@ class Report(Base):
             "confidence_score": self.confidence_score,
             "priority": self.priority,
             "report_data": self.report_data,
-            "metadata": self.metadata,
+            "metadata": self.extra_metadata,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
