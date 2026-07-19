@@ -1,7 +1,7 @@
 """Contract database model."""
 
 from sqlalchemy import Column, String, Float, DateTime, ForeignKey, Text
-from sqlalchemy.dialects.postgresql import UUID, JSON
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from datetime import datetime
 import uuid
 
@@ -25,8 +25,8 @@ class Contract(Base):
     risk_score = Column(Float, default=50.0, nullable=False)
     risk_level = Column(String(50), default=RiskLevel.MEDIUM.value, nullable=False)
     suggestions = Column(Text, nullable=True)
-    analysis_result = Column(JSON, nullable=True)  # Full analysis data
-    document_metadata = Column("metadata", JSON)
+    analysis_result = Column(JSONB, nullable=True)  # Full analysis data
+    extra_metadata = Column("metadata", JSONB, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
@@ -48,7 +48,7 @@ class Contract(Base):
             "risk_level": self.risk_level,
             "suggestions": self.suggestions,
             "analysis_result": self.analysis_result,
-            "metadata": self.metadata,
+            "metadata": self.extra_metadata,
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
