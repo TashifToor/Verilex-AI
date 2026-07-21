@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { documentsApi, scamsApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface ScanResult {
   scam_probability: number;
@@ -29,6 +30,7 @@ export default function ScamDetection() {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [history, setHistory] = useState<ScamHistoryItem[]>([]);
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const loadHistory = async () => {
     setIsLoadingHistory(true);
@@ -168,7 +170,8 @@ export default function ScamDetection() {
                 <motion.div
                   key={scan.id}
                   whileHover={{ x: 4 }}
-                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between"
+                  onClick={() => setSelectedId(scan.id)}
+                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between cursor-pointer"
                 >
                   <div>
                     <p className="font-medium text-foreground">
@@ -189,6 +192,12 @@ export default function ScamDetection() {
           )}
         </motion.div>
       </div>
+
+      <AnalysisDetailDialog
+        type="scam"
+        id={selectedId}
+        onOpenChange={(open) => !open && setSelectedId(null)}
+      />
     </DashboardLayout>
   );
 }
