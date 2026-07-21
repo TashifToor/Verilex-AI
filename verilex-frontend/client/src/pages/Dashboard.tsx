@@ -7,6 +7,7 @@ import { ArrowUpRight, AlertCircle, TrendingUp, FileText, Loader2 } from "lucide
 import { useAuth } from "@/contexts/AuthContext";
 import { reportsApi, usersApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface ReportStats {
   total_reports: number;
@@ -25,6 +26,22 @@ interface ReportItem {
   overall_risk_score: number | null;
   executive_summary: string | null;
   created_at: string;
+  report_data?: { contract_id?: string; business_id?: string } | null;
+}
+
+/** Reports link to a specific contract/business/scam record — figure out
+ * which detail-dialog type and underlying id a report row should open. */
+function resolveDetailTarget(report: ReportItem): { type: "contract" | "scam" | "business"; id: string } | null {
+  if (report.report_type === "contract_analysis" && report.report_data?.contract_id) {
+    return { type: "contract", id: report.report_data.contract_id };
+  }
+  if (report.report_type === "business_verification" && report.report_data?.business_id) {
+    return { type: "business", id: report.report_data.business_id };
+  }
+  if (report.report_type === "scam_detection") {
+    return { type: "scam", id: report.id };
+  }
+  return null;
 }
 
 export default function Dashboard() {
@@ -35,6 +52,7 @@ export default function Dashboard() {
   const [recent, setRecent] = useState<ReportItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedTarget, setSelectedTarget] = useState<{ type: "contract" | "scam" | "business"; id: string } | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -200,6 +218,10 @@ export default function Dashboard() {
                     <motion.div
                       key={r.id}
                       whileHover={{ x: 4 }}
+                      onClick={() => {
+                        const target = resolveDetailTarget(r);
+                        if (target) setSelectedTarget(target);
+                      }}
                       className="p-4 rounded-lg border border-border hover:shadow-premium transition-all cursor-pointer"
                     >
                       <div className="flex items-center justify-between">
@@ -238,6 +260,10 @@ export default function Dashboard() {
                     <motion.div
                       key={r.id}
                       whileHover={{ x: 4 }}
+                      onClick={() => {
+                        const target = resolveDetailTarget(r);
+                        if (target) setSelectedTarget(target);
+                      }}
                       className="p-4 rounded-lg bg-white border border-destructive/20 hover:shadow-premium transition-all cursor-pointer"
                     >
                       <p className="text-sm text-foreground">
@@ -251,6 +277,14 @@ export default function Dashboard() {
           </>
         )}
       </div>
+
+      {selectedTarget && (
+        <AnalysisDetailDialog
+          type={selectedTarget.type}
+          id={selectedTarget.id}
+          onOpenChange={(open) => !open && setSelectedTarget(null)}
+        />
+      )}
     </DashboardLayout>
   );
 }
