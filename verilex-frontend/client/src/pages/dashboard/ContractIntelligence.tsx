@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { documentsApi, contractsApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface ContractItem {
   id: string;
@@ -21,6 +22,7 @@ export default function ContractIntelligence() {
   const [contracts, setContracts] = useState<ContractItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const loadContracts = async () => {
@@ -140,7 +142,8 @@ export default function ContractIntelligence() {
                 <motion.div
                   key={analysis.id}
                   whileHover={{ x: 4 }}
-                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between"
+                  onClick={() => setSelectedId(analysis.id)}
+                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between cursor-pointer"
                 >
                   <div>
                     <p className="font-medium text-foreground">
@@ -174,6 +177,12 @@ export default function ContractIntelligence() {
           )}
         </motion.div>
       </div>
+
+      <AnalysisDetailDialog
+        type="contract"
+        id={selectedId}
+        onOpenChange={(open) => !open && setSelectedId(null)}
+      />
     </DashboardLayout>
   );
 }
