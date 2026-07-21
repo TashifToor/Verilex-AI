@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { documentsApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface DocItem {
   id: string;
@@ -20,6 +21,7 @@ export default function DocumentIntelligence() {
   const [isUploading, setIsUploading] = useState(false);
   const [docs, setDocs] = useState<DocItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const loadDocs = async () => {
@@ -144,7 +146,7 @@ export default function DocumentIntelligence() {
                   </div>
                   <div className="flex items-center gap-4">
                     <span className="text-sm text-muted-foreground">{timeAgo(doc.created_at)}</span>
-                    <Button variant="outline" size="sm">
+                    <Button variant="outline" size="sm" onClick={() => setSelectedId(doc.id)}>
                       <Eye className="h-4 w-4" />
                     </Button>
                   </div>
@@ -171,6 +173,12 @@ export default function DocumentIntelligence() {
           </div>
         </motion.div>
       </div>
+
+      <AnalysisDetailDialog
+        type="document"
+        id={selectedId}
+        onOpenChange={(open) => !open && setSelectedId(null)}
+      />
     </DashboardLayout>
   );
 }
