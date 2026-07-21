@@ -1,7 +1,18 @@
+/**
+ * Parse a date string from the backend as UTC even when it has no
+ * timezone marker. The backend serializes naive UTC datetimes (no "Z"
+ * suffix) — without this, the browser interprets them as local time,
+ * which silently shifts every timestamp by the user's UTC offset.
+ */
+function parseBackendDate(dateStr: string): Date {
+  const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/.test(dateStr);
+  return new Date(hasTimezone ? dateStr : `${dateStr}Z`);
+}
+
 /** Turn an ISO date string into a short "time ago" label. */
 export function timeAgo(dateStr?: string | null): string {
   if (!dateStr) return "";
-  const date = new Date(dateStr);
+  const date = parseBackendDate(dateStr);
   if (Number.isNaN(date.getTime())) return "";
 
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
@@ -16,6 +27,14 @@ export function timeAgo(dateStr?: string | null): string {
   if (months < 12) return `${months} month${months === 1 ? "" : "s"} ago`;
   const years = Math.floor(months / 12);
   return `${years} year${years === 1 ? "" : "s"} ago`;
+}
+
+/** Format a backend date string as a short local date (e.g. "Jul 19, 2026"). */
+export function formatDate(dateStr?: string | null): string {
+  if (!dateStr) return "";
+  const date = parseBackendDate(dateStr);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
 /** Turn a snake_case / lowercase type string into a readable label. */
