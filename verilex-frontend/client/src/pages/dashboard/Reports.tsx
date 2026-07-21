@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Download, Filter, BarChart3, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { reportsApi } from "@/lib/endpoints";
-import { humanize, apiErrorMessage } from "@/lib/format";
+import { humanize, apiErrorMessage, formatDate } from "@/lib/format";
 import { toast } from "sonner";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface ReportItem {
   id: string;
@@ -13,6 +14,22 @@ interface ReportItem {
   risk_level: string | null;
   created_at: string;
   executive_summary: string | null;
+  report_data?: { contract_id?: string; business_id?: string } | null;
+}
+
+/** Reports link to a specific contract/business/scam record — figure out
+ * which detail-dialog type and underlying id a report row should open. */
+function resolveDetailTarget(report: ReportItem): { type: "contract" | "scam" | "business"; id: string } | null {
+  if (report.report_type === "contract_analysis" && report.report_data?.contract_id) {
+    return { type: "contract", id: report.report_data.contract_id };
+  }
+  if (report.report_type === "business_verification" && report.report_data?.business_id) {
+    return { type: "business", id: report.report_data.business_id };
+  }
+  if (report.report_type === "scam_detection") {
+    return { type: "scam", id: report.id };
+  }
+  return null;
 }
 
 interface ReportStats {
@@ -42,6 +59,7 @@ export default function Reports() {
   const [activeFilter, setActiveFilter] = useState<string | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(true);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [selectedTarget, setSelectedTarget] = useState<{ type: "contract" | "scam" | "business"; id: string } | null>(null);
 
   const loadReports = async (reportType?: string) => {
     setIsLoading(true);
@@ -143,7 +161,11 @@ export default function Reports() {
                     <motion.tr
                       key={report.id}
                       whileHover={{ backgroundColor: "rgba(0,0,0,0.02)" }}
-                      className="hover:bg-secondary/20 transition-colors"
+                      onClick={() => {
+                        const target = resolveDetailTarget(report);
+                        if (target) setSelectedTarget(target);
+                      }}
+                      className="hover:bg-secondary/20 transition-colors cursor-pointer"
                     >
                       <td className="px-6 py-4 text-sm text-foreground font-medium">
                         {report.executive_summary ? report.executive_summary.slice(0, 50) : "—"}
@@ -161,7 +183,7 @@ export default function Reports() {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-sm text-muted-foreground">
-                        {new Date(report.created_at).toLocaleDateString()}
+                        {formatDate(report.created_at)}
                       </td>
                       <td className="px-6 py-4 text-sm">
                         <Button
@@ -169,7 +191,10 @@ export default function Reports() {
                           size="sm"
                           className="gap-2"
                           disabled={downloadingId === report.id}
-                          onClick={() => handleDownload(report.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDownload(report.id);
+                          }}
                         >
                           {downloadingId === report.id ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -213,6 +238,14 @@ export default function Reports() {
           ))}
         </motion.div>
       </div>
+
+      {selectedTarget && (
+        <AnalysisDetailDialog
+          type={selectedTarget.type}
+          id={selectedTarget.id}
+          onOpenChange={(open) => !open && setSelectedTarget(null)}
+        />
+      )}
     </DashboardLayout>
   );
 }
