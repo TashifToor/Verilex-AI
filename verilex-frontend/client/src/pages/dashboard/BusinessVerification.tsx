@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { businessApi } from "@/lib/endpoints";
 import { humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
+import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 
 interface VerificationResult {
   business_name: string;
@@ -41,6 +42,7 @@ export default function BusinessVerification() {
   const [result, setResult] = useState<VerificationResult | null>(null);
   const [history, setHistory] = useState<BusinessItem[]>([]);
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const loadHistory = async () => {
     setIsLoadingHistory(true);
@@ -190,7 +192,8 @@ export default function BusinessVerification() {
                 <motion.div
                   key={business.id}
                   whileHover={{ x: 4 }}
-                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between"
+                  onClick={() => setSelectedId(business.id)}
+                  className="p-4 rounded-lg border border-border hover:shadow-premium transition-all flex items-center justify-between cursor-pointer"
                 >
                   <div>
                     <p className="font-medium text-foreground">{business.business_name}</p>
@@ -211,6 +214,12 @@ export default function BusinessVerification() {
           )}
         </motion.div>
       </div>
+
+      <AnalysisDetailDialog
+        type="business"
+        id={selectedId}
+        onOpenChange={(open) => !open && setSelectedId(null)}
+      />
     </DashboardLayout>
   );
 }
