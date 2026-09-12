@@ -1,6 +1,6 @@
 # VeriLex AI 
 
-Production-grade backend for VeriLex AI - Trust & Legal Intelligence Platform. Built with FastAPI, SQLAlchemy, LangGraph, and PostgreSQL.
+Production-grade backend for VeriLex AI - Trust & Legal Intelligence Platform. Built with FastAPI, SQLAlchemy,Langchain LangGraph, and PostgreSQL.
 
 ## Overview
 
