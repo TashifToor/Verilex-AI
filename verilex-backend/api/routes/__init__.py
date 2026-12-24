@@ -9,6 +9,7 @@ from api.routes.business import router as business_router
 from api.routes.reports import router as reports_router
 from api.routes.legal import router as legal_router
 from api.routes.settings import router as settings_router
+from api.routes.quick_checks import router as quick_checks_router
 
 __all__ = [
     "auth_router",
@@ -20,4 +21,5 @@ __all__ = [
     "reports_router",
     "legal_router",
     "settings_router",
+    "quick_checks_router",
 ]

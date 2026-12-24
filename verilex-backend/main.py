@@ -135,6 +135,7 @@ from api.routes import (
     reports_router,
     legal_router,
     settings_router,
+    quick_checks_router,
 )
 
 app.include_router(auth_router, prefix="/api")
@@ -146,6 +147,7 @@ app.include_router(business_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
 app.include_router(legal_router, prefix="/api")
 app.include_router(settings_router, prefix="/api")
+app.include_router(quick_checks_router, prefix="/api")
 
 
 if __name__ == "__main__":
