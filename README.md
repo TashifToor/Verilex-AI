@@ -17,6 +17,7 @@ VeriLex AI backend provides a sophisticated multi-agent system for analyzing con
 - Document intelligence and entity extraction
 - Legal research and guidance
 - Risk aggregation and reporting
+- Deterministic quick checks (URL safety, clause checks, business trust scoring, entity extraction) with evidence, no LLM call required
 
 **Technical Features:**
 - Async/await throughout for high performance
@@ -60,7 +61,13 @@ verilex-backend/
 │   ├── user_service.py   # User management service
 │   ├── contract_service.py # Contract analysis service
 │   ├── document_service.py # Document management service
+│   ├── url_safety.py      # Heuristic URL safety checker
+│   ├── clause_checks.py   # Heuristic contract clause checks
+│   ├── business_trust.py  # Explainable business trust scoring
+│   ├── document_entities.py # Deterministic entity extraction
+│   ├── quick_checks.py    # Validation layer for quick-check API
 │   └── __init__.py
+├── tests/                 # Pytest suite (incl. deterministic-check tests)
 ├── repositories/         # Data access layer
 │   ├── base.py          # Base repository with CRUD
 │   ├── user_repository.py
@@ -235,6 +242,34 @@ Environment variables in `.env`:
 - `GET /api/documents/recent` - Get recent documents
 - `DELETE /api/documents/{document_id}` - Delete document
 
+### Quick Checks (deterministic, authenticated)
+
+Instant checks backed by `services/quick_checks.py`: no LLM call, no
+database write and no monthly-quota spend, unlike the full scam/contract
+analyses. Authentication is required so the endpoints cannot be used as a
+free public oracle.
+
+- `POST /api/quick-checks/url` - Heuristic URL safety verdict with evidence reasons (`{"url": "..."}`, max 2048 chars)
+- `POST /api/quick-checks/entities` - Extract emails, dates, amounts and more, with evidence spans (`{"text": "..."}`, max 20,000 chars)
+
+Both return the standard `SuccessResponse` envelope; invalid input returns
+`422` with the validation message.
+
+## Deterministic Checks
+
+Alongside the LangGraph agents, `verilex-backend/services/` contains small,
+dependency-free heuristic modules. Each returns a verdict/score plus the
+evidence behind it, so results are explainable and unit-testable without an
+LLM or database:
+
+| Module | Entry point | What it does |
+| --- | --- | --- |
+| `url_safety.py` | URL safety checker | Flags risky URL patterns with evidence reasons |
+| `clause_checks.py` | `check_clauses(text)` | Finds risky/missing contract clauses with excerpts |
+| `business_trust.py` | `score_business_trust(...)` | Explainable trust score from weighted signals |
+| `document_entities.py` | `extract_entities(text)` | Emails, dates, amounts etc. with evidence spans |
+| `quick_checks.py` | `check_url(url)`, `extract_document_entities(text)` | Input validation + JSON-ready results for the quick-check API |
+
 ## Usage Examples
 
 ### User Signup
@@ -343,8 +378,13 @@ Common error codes:
 Run tests:
 
 ```bash
+cd verilex-backend
 pytest tests/
 ```
+
+The deterministic-check suites (`test_url_safety.py`, `test_clause_checks.py`,
+`test_business_trust.py`, `test_document_entities.py`, `test_quick_checks.py`)
+run without a database or LLM key.
 
 With coverage:
 
