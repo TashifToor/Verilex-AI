@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "services"))
 from quick_checks import (  # noqa: E402
     MAX_TEXT_LENGTH,
     MAX_URL_LENGTH,
+    check_message,
     check_url,
     extract_document_entities,
 )
@@ -60,6 +61,8 @@ def test_oversized_input_is_rejected_with_the_limit_named():
         check_url("https://example.com/" + "a" * MAX_URL_LENGTH)
     with pytest.raises(ValueError, match=str(MAX_TEXT_LENGTH)):
         extract_document_entities("a" * (MAX_TEXT_LENGTH + 1))
+    with pytest.raises(ValueError, match=str(MAX_TEXT_LENGTH)):
+        check_message("a" * (MAX_TEXT_LENGTH + 1))
 
 
 def test_non_string_input_raises_type_error():
@@ -67,3 +70,36 @@ def test_non_string_input_raises_type_error():
         check_url(None)
     with pytest.raises(TypeError):
         extract_document_entities(42)
+    with pytest.raises(TypeError):
+        check_message(None)
+
+
+def test_check_message_flags_otp_phishing_with_evidence_spans():
+    text = (
+        "URGENT: Dear customer, your account will be blocked within "
+        "24 hours. Share the OTP sent to you to verify now."
+    )
+    result = check_message(text)
+    assert result["level"] == "high"
+    assert result["score"] >= 60
+    categories = {f["category"] for f in result["findings"]}
+    assert "credential_request" in categories
+    assert "urgency_pressure" in categories
+    for finding in result["findings"]:
+        assert text[finding["start"]:finding["end"]].strip() == finding["evidence"]
+        assert finding["recommendation"]
+
+
+def test_check_message_ordinary_message_is_low_risk():
+    result = check_message("Hi, our meeting moves to 3pm tomorrow. See you there!")
+    assert result["level"] == "low"
+    assert result["findings"] == []
+    assert result["urls"] == []
+
+
+def test_check_message_scores_risky_link_via_url_checker():
+    result = check_message(
+        "Verify here: http://paypal-secure-login.verify-account.xyz/claim"
+    )
+    assert result["urls"] == ["http://paypal-secure-login.verify-account.xyz/claim"]
+    assert any(f["category"] == "risky_link" for f in result["findings"])
