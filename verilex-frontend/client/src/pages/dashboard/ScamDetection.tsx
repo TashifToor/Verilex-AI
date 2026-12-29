@@ -8,6 +8,7 @@ import { documentsApi, scamsApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
 import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
+import QuickMessageCheck from "@/components/QuickMessageCheck";
 
 interface ScanResult {
   scam_probability: number;
@@ -110,6 +111,9 @@ export default function ScamDetection() {
             </Button>
           </div>
         </motion.div>
+
+        {/* Instant scam-message check (deterministic, no upload) */}
+        <QuickMessageCheck />
 
         {/* Risk Indicators */}
         {result && (
