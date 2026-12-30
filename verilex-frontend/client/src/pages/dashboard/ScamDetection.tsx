@@ -9,6 +9,7 @@ import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
 import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
 import QuickMessageCheck from "@/components/QuickMessageCheck";
+import QuickUrlCheck from "@/components/QuickUrlCheck";
 
 interface ScanResult {
   scam_probability: number;
@@ -114,6 +115,9 @@ export default function ScamDetection() {
 
         {/* Instant scam-message check (deterministic, no upload) */}
         <QuickMessageCheck />
+
+        {/* Instant URL-safety check (deterministic, no upload) */}
+        <QuickUrlCheck />
 
         {/* Risk Indicators */}
         {result && (
