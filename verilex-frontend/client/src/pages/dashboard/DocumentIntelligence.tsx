@@ -7,6 +7,7 @@ import { documentsApi } from "@/lib/endpoints";
 import { timeAgo, humanize, apiErrorMessage } from "@/lib/format";
 import { toast } from "sonner";
 import AnalysisDetailDialog from "@/components/AnalysisDetailDialog";
+import QuickEntityExtract from "@/components/QuickEntityExtract";
 
 interface DocItem {
   id: string;
@@ -112,6 +113,9 @@ export default function DocumentIntelligence() {
             </>
           )}
         </motion.div>
+
+        {/* Instant entity extraction from pasted text */}
+        <QuickEntityExtract />
 
         {/* Recent Documents */}
         <motion.div
