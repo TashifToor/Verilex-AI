@@ -17,7 +17,8 @@ VeriLex AI backend provides a sophisticated multi-agent system for analyzing con
 - Document intelligence and entity extraction
 - Legal research and guidance
 - Risk aggregation and reporting
-- Deterministic quick checks (URL safety, clause checks, business trust scoring, entity extraction) with evidence, no LLM call required
+- Deterministic quick checks (URL safety, scam-message checks, clause checks, business trust scoring, entity extraction) with evidence, no LLM call required
+- Instant frontend panels for the quick checks (scam message, URL safety, entity extraction) with evidence highlighted in place
 
 **Technical Features:**
 - Async/await throughout for high performance
@@ -65,6 +66,7 @@ verilex-backend/
 │   ├── clause_checks.py   # Heuristic contract clause checks
 │   ├── business_trust.py  # Explainable business trust scoring
 │   ├── document_entities.py # Deterministic entity extraction
+│   ├── message_scam.py    # Heuristic scam-message checker
 │   ├── quick_checks.py    # Validation layer for quick-check API
 │   └── __init__.py
 ├── tests/                 # Pytest suite (incl. deterministic-check tests)
@@ -250,10 +252,28 @@ analyses. Authentication is required so the endpoints cannot be used as a
 free public oracle.
 
 - `POST /api/quick-checks/url` - Heuristic URL safety verdict with evidence reasons (`{"url": "..."}`, max 2048 chars)
+- `POST /api/quick-checks/message` - Heuristic scam-message verdict with evidence spans per finding (`{"text": "..."}`, max 20,000 chars)
 - `POST /api/quick-checks/entities` - Extract emails, dates, amounts and more, with evidence spans (`{"text": "..."}`, max 20,000 chars)
 
-Both return the standard `SuccessResponse` envelope; invalid input returns
-`422` with the validation message.
+All three return the standard `SuccessResponse` envelope; invalid input
+returns `422` with the validation message.
+
+### Instant frontend panels
+
+The dashboard surfaces the same endpoints as paste-and-check panels, so a
+suspicious message, link or document excerpt can be checked without starting
+a full analysis. Findings come back with character spans, and the evidence is
+highlighted in place in the original text:
+
+| Panel | Where | Endpoint |
+| --- | --- | --- |
+| `QuickMessageCheck.tsx` | Scam Detection page | `POST /api/quick-checks/message` |
+| `QuickUrlCheck.tsx` | Scam Detection page | `POST /api/quick-checks/url` |
+| `QuickEntityExtract.tsx` | Document Intelligence page | `POST /api/quick-checks/entities` |
+
+The panels share the typed client in
+`verilex-frontend/client/src/lib/quickChecks.ts`, which also carries the
+evidence-highlighting helpers.
 
 ## Deterministic Checks
 
@@ -268,7 +288,8 @@ LLM or database:
 | `clause_checks.py` | `check_clauses(text)` | Finds risky/missing contract clauses with excerpts |
 | `business_trust.py` | `score_business_trust(...)` | Explainable trust score from weighted signals |
 | `document_entities.py` | `extract_entities(text)` | Emails, dates, amounts etc. with evidence spans |
-| `quick_checks.py` | `check_url(url)`, `extract_document_entities(text)` | Input validation + JSON-ready results for the quick-check API |
+| `message_scam.py` | `assess_message(text)` | Scam-message heuristics with evidence spans per finding |
+| `quick_checks.py` | `check_url(url)`, `check_message(text)`, `extract_document_entities(text)` | Input validation + JSON-ready results for the quick-check API |
 
 ## Usage Examples
 
@@ -382,8 +403,9 @@ cd verilex-backend
 pytest tests/
 ```
 
-The deterministic-check suites (`test_url_safety.py`, `test_clause_checks.py`,
-`test_business_trust.py`, `test_document_entities.py`, `test_quick_checks.py`)
+The deterministic-check suites (`test_url_safety.py`, `test_message_scam.py`,
+`test_clause_checks.py`, `test_business_trust.py`,
+`test_document_entities.py`, `test_quick_checks.py`)
 run without a database or LLM key.
 
 With coverage:
