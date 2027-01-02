@@ -69,6 +69,22 @@ _RISKY_RULES: tuple[tuple[str, str, int, str, str, str], ...] = (
         "Check the scope, geography and duration are no wider than necessary.",
     ),
     (
+        "non_solicitation", "medium", 12, "Non-solicitation restriction",
+        r"non-?solicit\w*|shall not solicit|not solicit\b[^.]{0,60}"
+        r"\b(?:employees?|clients?|customers?|staff)\b",
+        "Check who it covers and for how long; a blanket ban can block "
+        "ordinary hiring and client work after the contract ends.",
+    ),
+    (
+        "unilateral_price_increase", "medium", 12,
+        "Unilateral price / fee increase",
+        r"(?:increase|raise|adjust)\w*\b[^.]{0,60}\b(?:fees?|prices?|charges?)\b"
+        r"[^.]{0,60}\b(?:at any time|sole discretion|without notice)\b"
+        r"|(?:fees?|prices?|charges?)\b[^.]{0,40}\bmay be (?:increased|raised)\b",
+        "Ask for advance notice, a cap or index link, and a right to exit "
+        "if prices rise materially.",
+    ),
+    (
         "indemnification", "medium", 12, "Indemnification obligation",
         r"\bindemnif(?:y|ies|ication)\b",
         "Confirm the indemnity is mutual or capped, not one-sided and open-ended.",

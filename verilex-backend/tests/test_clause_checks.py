@@ -65,3 +65,27 @@ def test_empty_text_reports_everything_missing():
 def test_score_is_capped_at_100():
     report = check_clauses(RISKY_CONTRACT * 3)
     assert report.score <= 100
+
+
+def test_non_solicitation_is_flagged():
+    report = check_clauses(
+        "For 24 months after termination the Contractor shall not solicit "
+        "any employees or clients of the Company."
+    )
+    assert "non_solicitation" in {f.category for f in report.findings}
+
+
+def test_unilateral_price_increase_is_flagged():
+    report = check_clauses(
+        "The Company may increase its fees at any time in its sole discretion."
+    )
+    assert "unilateral_price_increase" in {f.category for f in report.findings}
+
+
+def test_noticed_price_review_is_not_flagged():
+    # A price change tied to notice / agreement is ordinary, not unilateral.
+    report = check_clauses(
+        "Fees may be reviewed annually by mutual agreement, with 30 days "
+        "written notice before any change takes effect."
+    )
+    assert "unilateral_price_increase" not in {f.category for f in report.findings}
